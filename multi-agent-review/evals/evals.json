@@ -1,0 +1,46 @@
+{
+  "skill_name": "multi-agent-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review the codebase in D:/Project/CCProject/stockForecast/src/ — it's a Python stock analysis tool. I want a comprehensive multi-perspective code review covering performance, architecture, test coverage, and code quality.",
+      "expected_output": "A Markdown report file at .claude/reviews/ containing: executive summary, top 10 prioritized issues table, quick wins section, detailed findings by domain (performance, architecture, test coverage, code quality, Python-specific), architectural recommendations, and proposed implementation order. A conversation summary with issue counts and top 3 critical findings.",
+      "files": [],
+      "expectations": [
+        "Spawns 5 parallel agents (4 core + Python specialist) in background",
+        "Each agent produces findings with severity ratings (Critical/High/Medium/Low)",
+        "Synthesizes findings into a single prioritized report",
+        "Writes a Markdown report file to .claude/reviews/",
+        "Does NOT modify any source code files",
+        "Includes a quick wins section separating high-impact/low-effort fixes",
+        "Includes a proposed implementation order with phases"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "i just pushed a bunch of changes and want a code health check before merging. can you do a thorough audit of the whole project?",
+      "expected_output": "The skill triggers on this casual request and runs the full multi-agent review workflow, producing a comprehensive report despite the informal phrasing.",
+      "files": [],
+      "expectations": [
+        "Skill triggers on informal/casual phrasing ('code health check', 'audit')",
+        "Detects project language automatically",
+        "Runs appropriate agents for the detected language",
+        "Produces the full synthesis report",
+        "Conversation summary includes severity breakdown"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Focus on performance and architecture only — skip test coverage and code quality. Review the src/ directory.",
+      "expected_output": "Only 2 core agents are spawned (Performance + Architecture) plus a language specialist if applicable. The report focuses on the requested domains.",
+      "files": [],
+      "expectations": [
+        "Only spawns agents for the requested domains (performance + architecture)",
+        "Skips Test Coverage and Code Quality agents",
+        "Still includes language specialist based on detected language",
+        "Report reflects only the requested domains",
+        "Does not waste time on skipped domains"
+      ]
+    }
+  ]
+}
